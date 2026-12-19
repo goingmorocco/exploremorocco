@@ -7,8 +7,8 @@
 <g clip-path="url(#larch)">
 <rect x="0" y="0" width="120" height="120" fill="url(#lsky)"/>
 <circle cx="60" cy="60" r="16" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
-<path d="M20 80 Q32 70 44 80 T68 80 T92 80 T116 80 V112 H20 Z" fill="#4FA37E"/>
-<path d="M20 92 Q32 84 44 92 T68 92 T92 92 T116 92 V112 H20 Z" fill="#0B7A4B"/>
+<path d="M20 80 Q32 70 44 80 T68 80 T92 80 T116 80 V112 H20 Z" fill="#5AB0E0"/>
+<path d="M20 92 Q32 84 44 92 T68 92 T92 92 T116 92 V112 H20 Z" fill="#0077BE"/>
 <path d="M20 103 Q32 96 44 103 T68 103 T92 103 T116 103 V112 H20 Z" fill="#111111"/>
 <path d="M80 92 L82 58" stroke="#111111" stroke-width="2.6" fill="none"/>
 <path d="M82 58 q-12 -2 -18 6 M82 58 q12 -3 17 5 M82 58 q-6 -9 -16 -8 M82 58 q7 -9 16 -6 M82 58 q0 -10 -3 -14" stroke="#111111" stroke-width="3" fill="none" stroke-linecap="round"/>
