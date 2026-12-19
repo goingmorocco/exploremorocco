@@ -211,3 +211,4 @@ h1,h2,h3,.post h1,.hero-text h1,.newsletter h2,.stats b,.site-footer h4{font-fam
 .site-footer a{color:#3b2f22}.site-footer a:hover{color:#0077BE}
 .site-footer .brand{color:var(--ink)}
 .copy{border-top-color:rgba(0,0,0,.15);color:#5a4a37}
+.wave{top:-88px}.site-footer .wave{top:-88px}
