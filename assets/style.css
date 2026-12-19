@@ -112,3 +112,54 @@ figure.inline figcaption a{color:var(--muted)}
 .tag{background:#FBE9E2}
 .share{border-top-color:var(--line)}
 .contact input,.contact textarea{border-color:#d9d9d9}
+/* ===== Ocean / surf / sun theme ===== */
+:root{--cyan:#1BE7FE;--cyan-d:#0BB8CC;--cyan-l:#E6FCFF;--yellow:#FFE600;--ink:#0A0A0A;--muted:#555;--sand:#E6FCFF;--line:#D6F6FA}
+body{color:var(--ink)}
+a{color:var(--ink);text-decoration-color:var(--cyan);text-decoration-thickness:3px;text-underline-offset:3px}
+a:hover{color:var(--cyan-d)}
+.brand{color:var(--ink)}
+.brand b{color:var(--ink);background:linear-gradient(transparent 62%,var(--cyan) 62%,var(--cyan) 92%,transparent 92%);padding:0 2px}
+.brand small{color:var(--muted)}
+.brand.light{color:#fff}.brand.light b{color:#fff;background:linear-gradient(transparent 62%,var(--cyan-d) 62%,var(--cyan-d) 92%,transparent 92%)}
+nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--ink);box-shadow:inset 0 -3px 0 var(--cyan)}
+.btn{background:var(--cyan);color:var(--ink);text-shadow:none;box-shadow:0 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{background:var(--yellow);color:var(--ink);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.tag{background:var(--yellow);color:var(--ink)}
+.hero{min-height:560px}
+.hero-art::after{background:linear-gradient(90deg,rgba(0,40,50,.65),rgba(0,40,50,.15) 75%)}
+.hero-text h1{color:#fff}
+.hero-text h1 em{font-style:normal;color:var(--yellow)}
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px}
+.hero-credit{bottom:72px}
+.stats li{background:var(--cyan-l);border:2px solid var(--cyan)}
+.stats b{color:var(--ink)}
+.card{border:2px solid transparent;box-shadow:0 6px 22px rgba(0,60,70,.08)}
+.card:hover{border-color:var(--cyan)}
+.card h3 a{color:var(--ink);text-decoration:none}
+.toc{background:var(--cyan-l);border-left:5px solid var(--cyan)}
+.toc a{text-decoration:none}
+.sidebar .box{background:var(--cyan-l)}
+.aff{box-shadow:0 3px 12px rgba(0,60,70,.1)}
+.aff .btn{box-shadow:0 3px 0 var(--ink)}
+.pn{background:var(--cyan-l)}
+.route{border-left-color:var(--cyan)}
+.route li::before{background:var(--yellow);color:var(--ink);border:2px solid var(--ink)}
+.route a{border:2px solid var(--line);text-decoration:none}
+.route a:hover{border-color:var(--cyan)}
+.crumbs a{color:var(--muted);text-decoration:none}
+.content a{font-weight:700}
+/* wavy newsletter + footer */
+.wave{position:absolute;left:0;top:-89px;width:100%;height:90px;display:block}
+.newsletter{position:relative;background:var(--cyan);color:var(--ink);padding:40px 0 110px;margin-top:110px;overflow:visible}
+.newsletter h2{font-size:1.9rem}
+.newsletter .sun{position:absolute;right:8%;top:-150px;width:110px;height:110px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 18px rgba(255,230,0,.25),0 0 0 36px rgba(255,230,0,.12);z-index:-1}
+.newsletter button.btn{background:var(--yellow)}
+.newsletter button.btn:hover{background:#fff}
+.newsletter input{border:2px solid var(--ink)}
+.site-footer{position:relative;background:var(--ink);color:#cfcfcf;padding-top:30px}
+.site-footer .wave{top:-89px}
+.site-footer h4{color:var(--yellow)}
+.site-footer a{color:#e8e8e8;text-decoration:none}.site-footer a:hover{color:var(--cyan)}
+.copy{border-top-color:#2a2a2a}
+.card-img,.aff,.brand,.pn{text-decoration:none}
