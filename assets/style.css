@@ -76,3 +76,18 @@ nav a:hover{color:var(--terra)}
 @media(max-width:860px){.layout,.intro,.foot-grid{grid-template-columns:1fr}.post{padding:24px 20px;margin-top:-40px}.post-hero svg{height:220px}nav a{margin:0 14px 0 0}.sidebar .box{position:static}}
 .hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,35,32,.35),rgba(42,35,32,0) 70%)}
 .hero-text{width:100%}
+/* photos */
+.hero-art img{width:100%;height:100%;object-fit:cover}
+.hero-art::after{background:linear-gradient(90deg,rgba(20,15,12,.6),rgba(20,15,12,.15) 75%)}
+.hero-credit{position:absolute;right:14px;bottom:8px;margin:0;font-size:.72rem;color:#fff;opacity:.85}
+.hero-credit a{color:#fff}
+.card-img img{width:100%;height:200px;object-fit:cover}
+.post-hero{margin:0;position:relative}
+.post-hero img{width:100%;height:440px;object-fit:cover}
+.post-hero figcaption{position:absolute;right:14px;top:10px;font-size:.72rem;color:#fff;background:rgba(0,0,0,.45);padding:3px 10px;border-radius:999px}
+.post-hero figcaption a{color:#fff}
+figure.inline{margin:28px 0}
+figure.inline img{width:100%;border-radius:14px;aspect-ratio:3/2;object-fit:cover}
+figure.inline figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
+figure.inline figcaption a{color:var(--muted)}
+@media(max-width:860px){.post-hero img{height:260px}}
