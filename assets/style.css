@@ -165,3 +165,40 @@ nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--ink);box-sha
 .card-img,.aff,.brand,.pn{text-decoration:none}
 .brand b{background:linear-gradient(transparent 78%,var(--cyan) 78%);padding:0 2px 2px}
 .brand.light b{background:linear-gradient(transparent 78%,var(--cyan-d) 78%)}
+/* ===== Newspaper by the sea (door green #0B7A4B) ===== */
+:root{--green:#0B7A4B;--green-d:#075C38;--green-l:#4FA37E;--paper:#F6F5F2;--ink:#111;--muted:#5c5c5c;--line:#E4E2DD;--cyan:var(--green);--cyan-d:var(--green-d);--cyan-l:var(--paper);--sand:var(--paper)}
+h1,h2,h3,.post h1,.hero-text h1,.newsletter h2{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.01em}
+a{color:var(--ink);text-decoration-color:var(--green);text-decoration-thickness:2px}
+a:hover{color:var(--green)}
+.site-header{border-bottom:1px solid var(--ink)}
+.brand b{background:none;color:var(--green);padding:0}
+.brand.light b{background:none;color:var(--green-l)}
+nav a:hover{box-shadow:inset 0 -2px 0 var(--green);color:var(--ink)}
+.btn,.aff .btn{background:var(--ink);color:#fff;box-shadow:none;border-radius:999px}
+.btn:hover{background:var(--green);color:#fff;transform:none;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.tag{background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:2px;letter-spacing:.12em;font-size:.68rem;padding:3px 8px}
+.hero-text h1 em{color:#fff;font-style:italic}
+.hero-art::after{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.1) 75%)}
+.stats li{background:transparent;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);border-radius:0}
+.stats b{font-family:'Playfair Display',Georgia,serif;color:var(--ink)}
+.card{border:1px solid var(--line);box-shadow:none;border-radius:6px}
+.card:hover{border-color:var(--ink)}
+.card-img img{filter:saturate(.92)}
+.toc{background:var(--paper);border-left:3px solid var(--ink);border-radius:4px}
+.sidebar .box{background:var(--paper);border-radius:6px}
+.aff{border-radius:6px;box-shadow:none;border:1px solid var(--line)}
+.pn{background:var(--paper);border-radius:6px}
+.route{border-left:2px solid var(--ink)}
+.route li::before{background:var(--ink);color:#fff;border:0}
+.route a{border:1px solid var(--line);border-radius:6px}
+.route a:hover{border-color:var(--ink)}
+.post{border-radius:6px}
+.content h2{border-top:1px solid var(--line);padding-top:18px}
+.newsletter{background:var(--green);color:#fff}
+.newsletter .sun{background:#F3E9C6;box-shadow:0 0 0 16px rgba(243,233,198,.35),0 0 0 32px rgba(243,233,198,.15)}
+.newsletter input{border:0}
+.newsletter button.btn{background:var(--ink);color:#fff}
+.newsletter button.btn:hover{background:#fff;color:var(--ink)}
+.site-footer h4{color:#fff;font-family:'Playfair Display',Georgia,serif}
+.site-footer a:hover{color:var(--green-l)}
