@@ -16,7 +16,7 @@
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
   function mark(text,terms){var t=esc(text);terms.forEach(function(w){if(w.length<2)return;t=t.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return t}
-  function snippet(x,terms){var n=norm(x),i=-1;terms.some(function(w){i=n.indexOf(w);return i>=0});if(i<0)return '';var s=Math.max(0,i-50);return (s>0?'… ':'')+x.slice(s,s+140)+'…'}
+  function snippet(x,terms){var n=norm(x),i=-1;terms.some(function(w){i=n.indexOf(w);return i>=0});if(i<0)return '';var s=Math.max(0,i-60);if(s>0){var sp=x.indexOf(' ',s);if(sp>0&&sp<i)s=sp+1}var e=x.indexOf(' ',i+100);if(e<0)e=x.length;return (s>0?'… ':'')+x.slice(s,e)+(e<x.length?' …':'')}
   function run(){
     var q=norm(input.value.trim()); sel=-1;
     if(q.length<2){out.hidden=true;out.innerHTML='';return}
