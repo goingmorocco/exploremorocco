@@ -1,4 +1,4 @@
-# ExploreMorocco
+# VisitingAgadir.com
 
 A travel blog about Agadir and the Souss-Massa region of Morocco, written for travelers from the United States.
 
