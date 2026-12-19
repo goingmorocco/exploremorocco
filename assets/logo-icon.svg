@@ -1,16 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="VisitingAgadir.com logo">
-<defs>
-<linearGradient id="lsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EFEA"/></linearGradient>
-<clipPath id="larch"><path d="M20 112 V56 C20 30 40 12 60 8 C80 12 100 30 100 56 V112 Z"/></clipPath>
-</defs>
-<path d="M14 116 V56 C14 26 37 6 60 2 C83 6 106 26 106 56 V116 Z" fill="#111111"/>
-<g clip-path="url(#larch)">
-<rect x="0" y="0" width="120" height="120" fill="url(#lsky)"/>
-<circle cx="60" cy="60" r="16" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
-<path d="M20 80 Q32 70 44 80 T68 80 T92 80 T116 80 V112 H20 Z" fill="#5AB0E0"/>
-<path d="M20 92 Q32 84 44 92 T68 92 T92 92 T116 92 V112 H20 Z" fill="#0077BE"/>
-<path d="M20 103 Q32 96 44 103 T68 103 T92 103 T116 103 V112 H20 Z" fill="#111111"/>
-<path d="M80 92 L82 58" stroke="#111111" stroke-width="2.6" fill="none"/>
-<path d="M82 58 q-12 -2 -18 6 M82 58 q12 -3 17 5 M82 58 q-6 -9 -16 -8 M82 58 q7 -9 16 -6 M82 58 q0 -10 -3 -14" stroke="#111111" stroke-width="3" fill="none" stroke-linecap="round"/>
+<defs><clipPath id="lc"><circle cx="60" cy="60" r="56"/></clipPath></defs>
+<g clip-path="url(#lc)">
+<circle cx="44" cy="52" r="17" fill="#FFFFFF" stroke="#111111" stroke-width="3.2"/>
+<path d="M0 76 Q15 68 30 76 T60 76 T90 76 T120 76 V120 H0 Z" fill="#5AB0E0"/>
+<path d="M0 86 Q15 79 30 86 T60 86 T90 86 T120 86 V120 H0 Z" fill="#0077BE"/>
+<path d="M90 104 Q87 82 92 58" stroke="#111111" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<path d="M92 58 q-12 -3 -18 6 M92 58 q12 -4 17 5 M92 58 q-6 -10 -16 -9 M92 58 q7 -10 16 -7 M92 58 q1 -11 -3 -15" stroke="#111111" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<path d="M0 100 C22 88 44 92 62 98 S100 90 120 96 V120 H0 Z" fill="#E1BF92"/>
+<path d="M0 110 C26 102 52 106 76 110 S108 104 120 108 V120 H0 Z" fill="#D3AB78"/>
 </g>
 </svg>
