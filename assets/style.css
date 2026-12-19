@@ -163,3 +163,5 @@ nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--ink);box-sha
 .site-footer a{color:#e8e8e8;text-decoration:none}.site-footer a:hover{color:var(--cyan)}
 .copy{border-top-color:#2a2a2a}
 .card-img,.aff,.brand,.pn{text-decoration:none}
+.brand b{background:linear-gradient(transparent 78%,var(--cyan) 78%);padding:0 2px 2px}
+.brand.light b{background:linear-gradient(transparent 78%,var(--cyan-d) 78%)}
