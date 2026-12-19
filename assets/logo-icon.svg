@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="ExploreMorocco logo">
+<defs>
+<linearGradient id="lsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB36B"/><stop offset="1" stop-color="#FF7E5F"/></linearGradient>
+<clipPath id="larch"><path d="M20 112 V56 C20 30 40 12 60 8 C80 12 100 30 100 56 V112 Z"/></clipPath>
+</defs>
+<path d="M14 116 V56 C14 26 37 6 60 2 C83 6 106 26 106 56 V116 Z" fill="#C65D3B"/>
+<g clip-path="url(#larch)">
+<rect x="0" y="0" width="120" height="120" fill="url(#lsky)"/>
+<circle cx="60" cy="62" r="18" fill="#FFE9A8"/>
+<path d="M20 78 Q40 64 60 74 T100 70 V112 H20 Z" fill="#E8A15A"/>
+<path d="M20 88 Q35 82 50 88 T80 88 T100 86 V112 H20 Z" fill="#1F5F7A"/>
+<path d="M20 98 Q35 92 50 98 T80 98 T100 96 V112 H20 Z" fill="#2E7D9A"/>
+<path d="M78 90 L80 60" stroke="#2A2320" stroke-width="2.4" fill="none"/>
+<path d="M80 60 q-12 -2 -18 6 M80 60 q12 -3 17 5 M80 60 q-6 -9 -16 -8 M80 60 q7 -9 16 -6 M80 60 q0 -10 -3 -14" stroke="#5B7F3A" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+<path d="M20 112 V56 C20 30 40 12 60 8 C80 12 100 30 100 56 V112" fill="none" stroke="#F7EBDD" stroke-width="2"/>
+</svg>
