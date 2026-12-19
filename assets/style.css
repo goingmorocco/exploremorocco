@@ -238,3 +238,15 @@ html,body{overflow-x:clip}
   .post h1{font-size:1.65rem}
 }
 @media(max-width:860px){.post{margin-top:0}.post-hero figcaption{padding-bottom:4px}}
+/* authors & team */
+.meta a{color:var(--ink);font-weight:700}
+.avatar{flex:none;display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#0077BE;color:#fff;font-weight:700;font-size:.9rem}
+.avatar.big{width:72px;height:72px;font-size:1.3rem;margin-bottom:10px}
+.authors{margin-top:34px;display:grid;gap:14px}
+.author{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border-radius:6px;padding:16px 18px}
+.author b{display:block}.author small{display:block;color:var(--muted);font-size:.8rem}
+.author p{margin:6px 0 0;font-size:.92rem!important}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin:18px 0 10px}
+.member{border:1px solid var(--line);border-radius:6px;padding:20px;text-align:center}
+.member b{display:block}.member small{display:block;color:#0077BE;font-weight:700;font-size:.8rem;margin:2px 0 8px}
+.member p{margin:0;font-size:.9rem;color:var(--muted)}
