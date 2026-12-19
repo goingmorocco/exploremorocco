@@ -45,3 +45,5 @@
 (function(){var v=document.querySelector('.hero-art video');if(!v)return;
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();return}
  var p=v.play();if(p&&p.catch)p.catch(function(){});})();
+(function(){document.querySelectorAll('#menu nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open')})});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open')){document.querySelector('.burger').click()}});})();

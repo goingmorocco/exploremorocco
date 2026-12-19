@@ -303,3 +303,12 @@ html,body{overflow-x:clip}
 .sidebar .box.plan h4{color:#fff}
 .sidebar .box.plan .small{color:rgba(255,255,255,.85)}
 .box.plan .aff{border-color:transparent}
+/* full-screen mobile menu */
+@media(max-width:980px){
+  body.menu-open{overflow:hidden}
+  .site-header .brand,.burger{position:relative;z-index:3}
+  body.menu-open .menu{position:fixed;inset:0;z-index:2;background:#fff;padding:96px 24px 40px;overflow-y:auto;gap:22px;
+    background-image:radial-gradient(circle at 85% 92%,rgba(225,191,146,.55) 0 120px,transparent 121px),radial-gradient(circle at 10% 100%,rgba(0,119,190,.12) 0 180px,transparent 181px)}
+  body.menu-open .menu nav a{font-size:1.6rem!important;padding:16px 2px}
+  body.menu-open .search{margin-bottom:6px}
+}
