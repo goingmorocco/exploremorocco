@@ -215,3 +215,26 @@ h1,h2,h3,.post h1,.hero-text h1,.newsletter h2,.stats b,.site-footer h4{font-fam
 :root{--green:#0077BE;--green-d:#005A91;--green-l:#5AB0E0}
 .logo-mark{height:58px;width:auto}.site-footer .logo-mark{height:50px}
 .brand{align-items:center}.brand img{display:block}
+/* mobile fixes */
+html,body{overflow-x:clip}
+.layout>*{min-width:0}
+.content img,.content figure{max-width:100%}
+@media(max-width:860px){
+  .post-hero figcaption{position:static;background:none;color:var(--muted);padding:6px 20px 0;font-size:.7rem;border-radius:0}
+  .post-hero figcaption a{color:var(--muted)}
+  .post{margin-top:-24px}
+  .hero{min-height:500px}
+  .hero-credit{bottom:64px;font-size:.65rem}
+  .newsletter .sun{width:80px;height:80px;top:-120px;right:6%}
+  .newsletter form{padding:0 4px}
+  .newsletter input{min-width:0;width:100%}
+  .foot-grid{gap:22px}
+}
+@media(max-width:420px){
+  .nav{gap:8px}
+  nav a{font-size:.9rem;margin-right:12px}
+  .brand{font-size:1.2rem}
+  .stats li{padding:12px 6px}
+  .post h1{font-size:1.65rem}
+}
+@media(max-width:860px){.post{margin-top:0}.post-hero figcaption{padding-bottom:4px}}
