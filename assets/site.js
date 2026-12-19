@@ -42,3 +42,6 @@
     a.forEach(function(x,i){x.classList.toggle('act',i===sel)});a[sel].scrollIntoView({block:'nearest'})});
   document.addEventListener('click',function(e){if(!box.contains(e.target))out.hidden=true});
 })();
+(function(){var v=document.querySelector('.hero-art video');if(!v)return;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();return}
+ var p=v.play();if(p&&p.catch)p.catch(function(){});})();
