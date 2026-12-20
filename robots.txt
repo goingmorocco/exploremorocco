@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://goingmorocco.github.io/exploremorocco/sitemap.xml
+Sitemap: https://quiet-silver-tiger-18.hostingersite.com/sitemap.xml
