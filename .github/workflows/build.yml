@@ -31,7 +31,7 @@ jobs:
       - name: Build both versions
         run: |
           python src/builder/build.py --out "$RUNNER_TEMP/_pages" --base /exploremorocco/ --site https://goingmorocco.github.io/exploremorocco
-          python src/builder/build.py --out "$RUNNER_TEMP/_host" --base / --site https://quiet-silver-tiger-18.hostingersite.com --htaccess
+          python src/builder/build.py --out "$RUNNER_TEMP/_host" --base / --site https://visitingagadir.com --htaccess
 
       - name: Update GitHub Pages (main branch)
         run: |

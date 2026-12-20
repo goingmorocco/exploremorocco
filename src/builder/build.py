@@ -399,6 +399,8 @@ write(".nojekyll", "")
 if args.htaccess:
     write(".htaccess", """ErrorDocument 404 /404.html
 RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 <IfModule mod_expires.c>
