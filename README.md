@@ -1,11 +1,17 @@
 # VisitingAgadir.com
 
-A travel blog about Agadir and the Souss-Massa region of Morocco, written for travelers from the United States.
+Travel blog about Agadir and the Souss-Massa region, for travelers from the US.
 
-Plain HTML and CSS, so there's no build step. It runs on GitHub Pages as is.
+## Writing posts
+Open **/admin/** on the live site, sign in with your GitHub token, and use the post editor.
+Saving a post rebuilds and redeploys the site automatically (about 2 minutes).
 
-## Publish on GitHub Pages
-1. Create a new public repository on GitHub, for example `exploremorocco`.
-2. Upload every file in this folder to the repository root, including `.nojekyll`.
-3. Open Settings › Pages, set Source to "Deploy from a branch", then pick `main` and `/ (root)`.
-4. After a minute or two, the site is live at `https://goingmorocco.github.io/exploremorocco/`.
+## How it works
+- `src/content/posts/*.md` – one Markdown file per post (front matter + text).
+- `src/builder/` – the build script, styles and scripts.
+- `src/admin/` – the admin dashboard (Sveltia CMS) and its settings.
+- `images/uploads/` – photos and videos uploaded from the admin.
+- `.github/workflows/build.yml` – on every change, builds the site and publishes it to
+  GitHub Pages (`main`) and Hostinger (`hostinger` branch).
+
+Generated files (`index.html`, `posts/`, `assets/`, `admin/` …) are overwritten by the build: edit the sources in `src/` instead.

@@ -1,0 +1,37 @@
+{
+ "team": {
+  "youssef": {
+   "name": "Youssef Elatiqy",
+   "role": "Editor-in-chief & content strategy",
+   "bio": "Plans the blog's road-trip route and edits every guide before it goes live."
+  },
+  "younes": {
+   "name": "Younes Kamali",
+   "role": "SEO & website",
+   "bio": "Handles keyword research, internal linking and the site itself."
+  },
+  "mouad": {
+   "name": "Mouad Hasay",
+   "role": "Social media & community",
+   "bio": "Runs our Instagram, Pinterest and TikTok and turns guides into short posts."
+  },
+  "ahmed": {
+   "name": "Ahmed Houita",
+   "role": "Partnerships & monetization",
+   "bio": "Works with hotels, tour partners and affiliate programs."
+  }
+ },
+ "route": [
+  "imsouane-longest-wave-morocco",
+  "taghazout-surf-village-guide",
+  "paradise-valley-day-trip",
+  "agadir-first-timers-guide",
+  "souss-massa-national-park-massa",
+  "aglou-beach-tiznit",
+  "tiznit-silver-city-guide",
+  "tafraoute-painted-rocks-almonds",
+  "taroudant-little-marrakech",
+  "tata-oasis-gateway-sahara"
+ ],
+ "home_cover": "https://images.unsplash.com/photo-1710092538995-4af0c11a3f3c"
+}

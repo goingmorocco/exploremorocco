@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VisitingAgadir.com · Admin</title>
+<link rel="icon" type="image/svg+xml" href="../assets/logo-icon.svg">
+</head>
+<body>
+<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+<script>
+(function () {
+  var CMS = window.CMS;
+  if (!CMS) return;
+  function q(s) { return String(s || '').replace(/"/g, '&quot;'); }
+  function uq(s) { return String(s || '').replace(/&quot;/g, '"'); }
+  function ytId(v) { var m = String(v || '').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : String(v || '').trim(); }
+
+  // Live preview uses the site's own styles
+  if (CMS.registerPreviewStyle) CMS.registerPreviewStyle('../assets/style.css');
+
+  CMS.registerEditorComponent({
+    id: 'youtube', label: 'YouTube video',
+    fields: [{ name: 'id', label: 'YouTube link or video ID', widget: 'string' }],
+    pattern: /^\{\{<\s*youtube\s+(\S+)\s*>\}\}$/ms,
+    fromBlock: function (m) { return { id: m[1] }; },
+    toBlock: function (d) { return '{{< youtube ' + ytId(d.id) + ' >}}'; },
+    toPreview: function (d) { return '<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/' + ytId(d.id) + '" allowfullscreen></iframe></div>'; }
+  });
+
+  CMS.registerEditorComponent({
+    id: 'figure', label: 'Photo with caption',
+    fields: [
+      { name: 'src', label: 'Photo', widget: 'image' },
+      { name: 'caption', label: 'Caption', widget: 'string', required: false },
+      { name: 'credit', label: 'Credit (optional)', widget: 'string', required: false }
+    ],
+    pattern: /^\{\{<\s*figure\s+src="([^"]*)"\s+caption="([^"]*)"\s+credit="([^"]*)"\s*>\}\}$/ms,
+    fromBlock: function (m) { return { src: m[1], caption: uq(m[2]), credit: uq(m[3]) }; },
+    toBlock: function (d) { return '{{< figure src="' + q(d.src) + '" caption="' + q(d.caption) + '" credit="' + q(d.credit) + '" >}}'; },
+    toPreview: function (d) { return '<figure class="inline"><img src="' + d.src + '"><figcaption>' + (d.caption || '') + '</figcaption></figure>'; }
+  });
+
+  CMS.registerEditorComponent({
+    id: 'gallery', label: 'Photo gallery (2–4 photos)',
+    fields: [
+      { name: 'a', label: 'Photo 1', widget: 'image' },
+      { name: 'b', label: 'Photo 2', widget: 'image' },
+      { name: 'c', label: 'Photo 3', widget: 'image', required: false },
+      { name: 'd', label: 'Photo 4', widget: 'image', required: false },
+      { name: 'caption', label: 'Caption', widget: 'string', required: false }
+    ],
+    pattern: /^\{\{<\s*gallery\s+src="([^"]*)"\s+caption="([^"]*)"\s*>\}\}$/ms,
+    fromBlock: function (m) { var s = m[1].split('|').map(function (x) { return x.trim(); }); return { a: s[0] || '', b: s[1] || '', c: s[2] || '', d: s[3] || '', caption: uq(m[2]) }; },
+    toBlock: function (d) { return '{{< gallery src="' + [d.a, d.b, d.c, d.d].filter(Boolean).join(' | ') + '" caption="' + q(d.caption) + '" >}}'; },
+    toPreview: function (d) { return '<figure class="gallery"><div>' + [d.a, d.b, d.c, d.d].filter(Boolean).map(function (u) { return '<img src="' + u + '">'; }).join('') + '</div></figure>'; }
+  });
+
+  CMS.registerEditorComponent({
+    id: 'tip', label: 'Tip box',
+    fields: [{ name: 'title', label: 'Title', widget: 'string', default: 'Local tip' }, { name: 'text', label: 'Text', widget: 'text' }],
+    pattern: /^\{\{<\s*tip\s+title="([^"]*)"\s*>\}\}\n?([\s\S]*?)\n?\{\{<\s*\/tip\s*>\}\}$/ms,
+    fromBlock: function (m) { return { title: uq(m[1]), text: m[2] }; },
+    toBlock: function (d) { return '{{< tip title="' + q(d.title) + '" >}}\n' + (d.text || '') + '\n{{< /tip >}}'; },
+    toPreview: function (d) { return '<aside class="tipbox"><b>' + d.title + '</b><p>' + (d.text || '') + '</p></aside>'; }
+  });
+
+  CMS.registerEditorComponent({
+    id: 'quote', label: 'Pull quote',
+    fields: [{ name: 'text', label: 'Quote', widget: 'text' }, { name: 'by', label: 'Who said it (optional)', widget: 'string', required: false }],
+    pattern: /^\{\{<\s*quote\s+by="([^"]*)"\s*>\}\}\n?([\s\S]*?)\n?\{\{<\s*\/quote\s*>\}\}$/ms,
+    fromBlock: function (m) { return { by: uq(m[1]), text: m[2] }; },
+    toBlock: function (d) { return '{{< quote by="' + q(d.by) + '" >}}\n' + (d.text || '') + '\n{{< /quote >}}'; },
+    toPreview: function (d) { return '<blockquote class="pull"><p>' + (d.text || '') + '</p>' + (d.by ? '<cite>— ' + d.by + '</cite>' : '') + '</blockquote>'; }
+  });
+
+  CMS.registerEditorComponent({
+    id: 'facts', label: 'Quick facts box',
+    fields: [{ name: 'lines', label: 'One fact per line, as Label: value', widget: 'text', default: 'Best time: October to April\nGetting there: 30 min from Agadir' }],
+    pattern: /^\{\{<\s*facts\s*>\}\}\n?([\s\S]*?)\n?\{\{<\s*\/facts\s*>\}\}$/ms,
+    fromBlock: function (m) { return { lines: m[1] }; },
+    toBlock: function (d) { return '{{< facts >}}\n' + (d.lines || '') + '\n{{< /facts >}}'; },
+    toPreview: function (d) { return '<dl class="factbox">' + String(d.lines || '').split('\n').map(function (l) { var p = l.split(':'); return '<dt>' + p.shift() + '</dt><dd>' + p.join(':') + '</dd>'; }).join('') + '</dl>'; }
+  });
+
+  CMS.registerEditorComponent({
+    id: 'book', label: 'Booking card (affiliate)',
+    fields: [{ name: 'type', label: 'Partner', widget: 'select', options: [{ label: 'Hotels (Booking.com)', value: 'hotels' }, { label: 'Tours (GetYourGuide)', value: 'tours' }, { label: 'Travel insurance (Insubuy)', value: 'insurance' }], default: 'hotels' }],
+    pattern: /^\{\{<\s*book\s+type="(\w+)"\s*>\}\}$/ms,
+    fromBlock: function (m) { return { type: m[1] }; },
+    toBlock: function (d) { return '{{< book type="' + (d.type || 'hotels') + '" >}}'; },
+    toPreview: function (d) { return '<div class="bookcard"><span><b>Booking card: ' + d.type + '</b></span></div>'; }
+  });
+
+  CMS.registerEditorComponent({
+    id: 'map', label: 'Google Map',
+    fields: [{ name: 'query', label: 'Place to show', widget: 'string', default: 'Agadir, Morocco' }],
+    pattern: /^\{\{<\s*map\s+query="([^"]*)"\s*>\}\}$/ms,
+    fromBlock: function (m) { return { query: uq(m[1]) }; },
+    toBlock: function (d) { return '{{< map query="' + q(d.query) + '" >}}'; },
+    toPreview: function (d) { return '<div class="embed map"><iframe src="https://www.google.com/maps?q=' + encodeURIComponent(d.query || '') + '&output=embed"></iframe></div>'; }
+  });
+
+  CMS.registerEditorComponent({
+    id: 'video', label: 'Video file (short clips)',
+    fields: [{ name: 'src', label: 'Video file (MP4, under 25 MB)', widget: 'file' }, { name: 'caption', label: 'Caption', widget: 'string', required: false }],
+    pattern: /^\{\{<\s*video\s+src="([^"]*)"\s+caption="([^"]*)"\s*>\}\}$/ms,
+    fromBlock: function (m) { return { src: m[1], caption: uq(m[2]) }; },
+    toBlock: function (d) { return '{{< video src="' + q(d.src) + '" caption="' + q(d.caption) + '" >}}'; },
+    toPreview: function (d) { return '<figure class="inline"><video src="' + d.src + '" controls></video></figure>'; }
+  });
+})();
+</script>
+</body>
+</html>

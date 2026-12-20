@@ -1,0 +1,55 @@
+name: Build and deploy the blog
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "images/**", ".github/workflows/build.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: pip install markdown pyyaml
+
+      - name: Build both versions
+        run: |
+          python src/builder/build.py --out _pages --base /exploremorocco/ --site https://goingmorocco.github.io/exploremorocco
+          python src/builder/build.py --out _host --base / --site https://quiet-silver-tiger-18.hostingersite.com --htaccess
+
+      - name: Update GitHub Pages (main branch)
+        run: |
+          rm -rf posts assets admin *.html sitemap.xml robots.txt .nojekyll
+          rm -rf _pages/images
+          cp -r _pages/. .
+          rm -rf _pages
+          git add -A -- . ':!_host'
+          git -c user.name="VisitingAgadir bot" -c user.email="actions@users.noreply.github.com" commit -m "Rebuild site [skip ci]" || echo "Nothing to update"
+          git push origin HEAD:main
+
+      - name: Update Hostinger (hostinger branch)
+        run: |
+          git fetch origin hostinger
+          git worktree add -B hostinger _hostwt origin/hostinger
+          find _hostwt -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r _host/. _hostwt/
+          cd _hostwt
+          git add -A
+          git -c user.name="VisitingAgadir bot" -c user.email="actions@users.noreply.github.com" commit -m "Deploy ${GITHUB_SHA::7}" || echo "Nothing to deploy"
+          git push origin hostinger
