@@ -1,0 +1,61 @@
+backend:
+  name: github
+  repo: goingmorocco/exploremorocco
+  branch: main
+  commit_messages:
+    create: "New post: {{slug}}"
+    update: "Update post: {{slug}}"
+    delete: "Delete post: {{slug}}"
+    uploadMedia: "Upload {{path}}"
+    deleteMedia: "Delete {{path}}"
+
+site_url: https://quiet-silver-tiger-18.hostingersite.com
+display_url: https://quiet-silver-tiger-18.hostingersite.com
+logo_url: https://quiet-silver-tiger-18.hostingersite.com/assets/logo-icon.svg
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    description: "Every guide on VisitingAgadir.com. Saving publishes the post: the site rebuilds in about two minutes."
+    folder: src/content/posts
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} — {{city}} · {{date}}"
+    sortable_fields: [date, title, city]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+    preview_path: "posts/{{slug}}.html"
+    fields:
+      - { name: title, label: Title, widget: string, hint: "Clear and searchable, e.g. 'Essaouira: A Windy Day Trip From Agadir'" }
+      - { name: date, label: Publish date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { name: city, label: Town or place, widget: string }
+      - name: category
+        label: Category
+        widget: select
+        options: ["City Guide", "Beach & Surf", "Nature", "Mountains", "Desert", "Food & Culture", "Travel Tips"]
+        default: City Guide
+      - name: authors
+        label: Written by
+        widget: select
+        multiple: true
+        min: 1
+        max: 2
+        options:
+          - { label: Youssef Elatiqy, value: youssef }
+          - { label: Younes Kamali, value: younes }
+          - { label: Mouad Hasay, value: mouad }
+          - { label: Ahmed Houita, value: ahmed }
+      - { name: excerpt, label: Card summary, widget: text, hint: "One or two sentences shown on the homepage and All posts cards." }
+      - { name: description, label: SEO description, widget: text, hint: "What Google shows under the title. Aim for 140–160 characters." }
+      - { name: cover, label: Cover photo, widget: image, hint: "Upload a photo or paste an image link. Wide landscape photos look best." }
+      - { name: cover_caption, label: Cover caption, widget: string, required: false }
+      - { name: cover_credit, label: Photo credit, widget: string, required: false, hint: "e.g. Photo by [Name](https://unsplash.com/@name) on [Unsplash](https://unsplash.com)" }
+      - { name: draft, label: Save as draft (hidden from the site), widget: boolean, default: false, required: false }
+      - { name: body, label: Post, widget: markdown, hint: "Use the + / Insert menu for YouTube videos, photos, galleries, tip boxes, quotes, maps and booking cards. To link to another post, link to its file name, e.g. taghazout-surf-village-guide" }
