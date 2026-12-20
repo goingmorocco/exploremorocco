@@ -1,0 +1,20 @@
+name: Fetch deck photos
+on:
+  push:
+    branches: [deck-photos]
+    paths: [".github/workflows/fetch.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p photos
+          for id in 1437449425920-24bfcdf58bcf 1458852535794-f5552aa49872 1573133001449-a19835a04971 1627646627459-49bb44738a98 1661090919035-e1ef4696888e 1669882689201-c56a0aa948e0 1710092538995-4af0c11a3f3c 1728327511297-948650da8ed9 1738754932729-6416b38f7cd6 1741692052559-5e19fa9c035b 1742487891376-33745589d15c 1757876804422-47b965ad11b4 1785153498473-88ec8f6fb87e 1796549444180-3f6bed94f9c6 1739875136857-deb6e631bf45 1560603350-a77c83db4d85; do
+            curl -sfL -o "photos/$id.jpg" "https://images.unsplash.com/photo-$id?auto=format&fm=jpg&fit=max&w=1920&q=80" || echo "fail $id"
+          done
+          ls -la photos
+          git config user.name "deck bot"; git config user.email "actions@users.noreply.github.com"
+          git add photos && git commit -m "photos [skip ci]" && git push origin HEAD:deck-photos
