@@ -9,9 +9,9 @@ backend:
     uploadMedia: "Upload {{path}}"
     deleteMedia: "Delete {{path}}"
 
-site_url: https://quiet-silver-tiger-18.hostingersite.com
-display_url: https://quiet-silver-tiger-18.hostingersite.com
-logo_url: https://quiet-silver-tiger-18.hostingersite.com/assets/logo-icon.svg
+site_url: https://visitingagadir.com
+display_url: https://visitingagadir.com
+logo_url: /assets/logo-icon.svg
 
 media_folder: images/uploads
 public_folder: /images/uploads

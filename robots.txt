@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Sitemap: https://quiet-silver-tiger-18.hostingersite.com/sitemap.xml
+Sitemap: https://visitingagadir.com/sitemap.xml
