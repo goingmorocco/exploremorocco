@@ -13,6 +13,11 @@ ap.add_argument("--site", default="")
 ap.add_argument("--htaccess", action="store_true")
 args = ap.parse_args()
 OUT, BASE, SITE_URL = args.out, args.base, args.site.rstrip("/")
+CANON = "https://visitingagadir.com"  # the main domain: every copy of the site points search engines here
+def canon_url(path): return CANON + "/" + ("" if path == "index.html" else path)
+def abs_img(u):
+    if u.startswith("http"): return img_src(u, 1200)
+    return CANON + "/" + (u[len(BASE):] if u.startswith(BASE) else u.lstrip("/"))
 CFG = json.load(open(os.path.join(HERE, "site.json")))
 TEAM = CFG["team"]
 SITE = "VisitingAgadir.com"
@@ -31,10 +36,12 @@ for fn in sorted(os.listdir(pdir)):
     if fm.get("draft"): continue
     d = fm.get("date") or date.today()
     d = d.isoformat()[:10] if hasattr(d, "isoformat") else str(d)[:10]
+    up = fm.get("updated") or d
+    up = up.isoformat()[:10] if hasattr(up, "isoformat") else str(up)[:10]
     authors = [a for a in (fm.get("authors") or []) if a in TEAM] or ["youssef"]
     html_body = render(body).replace('src="/images/', f'src="{BASE}images/')
     cover = local(fm.get("cover") or CFG["home_cover"])
-    POSTS.append(dict(slug=fn[:-3], title=fm.get("title", fn[:-3]), date=d, city=fm.get("city", "Agadir"),
+    POSTS.append(dict(slug=fn[:-3], title=fm.get("title", fn[:-3]), date=d, updated=max(up, d), city=fm.get("city", "Agadir"),
         tag=fm.get("category", "City Guide"), authors=authors, excerpt=fm.get("excerpt", ""), desc=fm.get("description") or fm.get("excerpt", ""),
         cover=cover, cap=fm.get("cover_caption", ""), credit=inline_md(fm.get("cover_credit", "")), body=html_body))
 POSTS.sort(key=lambda p: p["date"], reverse=True)
@@ -137,7 +144,12 @@ def render_links(body, prefix):
                   lambda m: f'<a href="{m.group(1)}" target="_blank" rel="noopener">{m.group(2)} <span class="ext" aria-hidden="true">↗</span></a>', body)
     return body
 
-def head(title, desc, root, canonical_path, extra=""):
+def head(title, desc, root, canonical_path, extra="", image=None, kind="website"):
+    image = image or abs_img(local(CFG["home_cover"]))
+    if canonical_path == "404.html":
+        seo = '<meta name="robots" content="noindex">'
+    else:
+        seo = f'<link rel="canonical" href="{canon_url(canonical_path)}">\n<meta property="og:url" content="{canon_url(canonical_path)}">'
     return f"""<!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -147,8 +159,14 @@ def head(title, desc, root, canonical_path, extra=""):
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="{SITE}">
+{seo}
+<meta property="og:image" content="{html.escape(image)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(title)}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="{html.escape(image)}">
 <link rel="icon" type="image/svg+xml" href="{root}assets/logo-icon.svg?v=13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -256,12 +274,14 @@ for i, p in enumerate(chron):
     byline = " and ".join(f'<a href="{root}about.html#team">{a["name"]}</a>' for a in auth)
     authorbox = '<div class="authors">' + "".join(f'<div class="author"><span class="avatar">{initials(a["name"])}</span><div><b>{a["name"]}</b><small>{a["role"]}</small><p>{a["bio"]}</p></div></div>' for a in auth) + '</div>'
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"],
-          "description": p["desc"], "author": [{"@type": "Person", "name": TEAM[k]["name"]} for k in p["authors"]], "publisher": {"@type": "Organization", "name": SITE}, "about": p["city"] + ", Morocco"}
+          "description": p["desc"], "author": [{"@type": "Person", "name": TEAM[k]["name"]} for k in p["authors"]], "publisher": {"@type": "Organization", "name": SITE, "url": CANON + "/", "logo": {"@type": "ImageObject", "url": CANON + "/assets/logo-512.png", "width": 512, "height": 367}}, "about": p["city"] + ", Morocco",
+          "dateModified": p["updated"], "image": [abs_img(p["cover"])], "url": canon_url(f"posts/{p['slug']}.html"),
+          "mainEntityOfPage": {"@type": "WebPage", "@id": canon_url(f"posts/{p['slug']}.html")}, "inLanguage": "en-US"}
     extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>'
     navs = ""
     if prev_p: navs += f'<a class="pn prev" href="{prev_p["slug"]}.html"><small>← Previous stop</small>{prev_p["city"]}</a>'
     if next_p: navs += f'<a class="pn next" href="{next_p["slug"]}.html"><small>Next stop →</small>{next_p["city"]}</a>'
-    page = head(f"{p['title']} | {SITE}", p["desc"], root, f"posts/{p['slug']}.html", extra) + f"""
+    page = head(f"{p['title']} | {SITE}", p["desc"], root, f"posts/{p['slug']}.html", extra, image=abs_img(p["cover"]), kind="article") + f"""
 <main>
 <figure class="post-hero"><img src="{img_src(p['cover'], 1800)}" alt="{html.escape(p['cap'])}" width="1800" height="700">{('<figcaption>' + html.escape(p['cap']) + ('. ' if p['cap'] and p['credit'] else '') + p['credit'] + '</figcaption>') if (p['cap'] or p['credit']) else ''}</figure>
 <article class="wrap post">
@@ -379,7 +399,7 @@ idx += [dict(t="All destinations", c="Souss-Massa", g="Page", e="Our road-trip r
 write("assets/search.json", json.dumps(idx, ensure_ascii=False))
 
 # ---------- assets ----------
-for f in ("style.css", "site.js", "logo-icon.svg"):
+for f in ("style.css", "site.js", "logo-icon.svg", "logo-512.png"):
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     shutil.copy(os.path.join(HERE, "static", f), os.path.join(OUT, "assets", f))
 LOGO_ICON = open(os.path.join(HERE, "static", "logo-icon.svg")).read()
@@ -391,10 +411,10 @@ if os.path.isdir(up) and os.path.abspath(up) != os.path.abspath(os.path.join(OUT
     shutil.copytree(up, os.path.join(OUT, "images"), dirs_exist_ok=True)
 write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: {SITE_URL}/sitemap.xml\n")
 urls = ["index.html", "blog.html", "destinations.html", "about.html", "contact.html"] + [f"posts/{p['slug']}.html" for p in POSTS]
-lastmod = {f"posts/{p['slug']}.html": p["date"] for p in POSTS}
-newest = max(p["date"] for p in POSTS)
+lastmod = {f"posts/{p['slug']}.html": p["updated"] for p in POSTS}
+newest = max(p["updated"] for p in POSTS)
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      "".join(f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{lastmod.get(u, newest)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+      "".join(f"  <url><loc>{SITE_URL}/{"" if u == "index.html" else u}</loc><lastmod>{lastmod.get(u, newest)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 write(".nojekyll", "")
 if args.htaccess:
     write(".htaccess", """ErrorDocument 404 /404.html

@@ -35,6 +35,7 @@ collections:
     fields:
       - { name: title, label: Title, widget: string, hint: "Clear and searchable, e.g. 'Essaouira: A Windy Day Trip From Agadir'" }
       - { name: date, label: Publish date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { name: updated, label: Last updated (optional), widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", required: false, hint: "Set this when you make a real update to an old post. Google sees it as the update date." }
       - { name: city, label: Town or place, widget: string }
       - name: category
         label: Category
