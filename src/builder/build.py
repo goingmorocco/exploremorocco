@@ -43,7 +43,8 @@ for fn in sorted(os.listdir(pdir)):
     cover = local(fm.get("cover") or CFG["home_cover"])
     POSTS.append(dict(slug=fn[:-3], title=fm.get("title", fn[:-3]), date=d, updated=max(up, d), city=fm.get("city", "Agadir"),
         tag=fm.get("category", "City Guide"), authors=authors, excerpt=fm.get("excerpt", ""), desc=fm.get("description") or fm.get("excerpt", ""),
-        cover=cover, cap=fm.get("cover_caption", ""), credit=inline_md(fm.get("cover_credit", "")), body=html_body))
+        cover=cover, cap=fm.get("cover_caption", ""), credit=inline_md(fm.get("cover_credit", "")), body=html_body,
+        faq=[f for f in (fm.get("faq") or []) if f.get("q") and f.get("a")]))
 POSTS.sort(key=lambda p: p["date"], reverse=True)
 BYSLUG = {p["slug"]: p for p in POSTS}
 
@@ -257,6 +258,8 @@ chron = sorted(POSTS, key=lambda p: p["date"])
 for i, p in enumerate(chron):
     root = "../"
     body = p["body"]
+    if p["faq"]:
+        body += '<h2>Quick answers</h2><div class="faq">' + "".join(f'<details class="faq-item"><summary><h3>{html.escape(f["q"])}</h3></summary><p>{inline_md(f["a"])}</p></details>' for f in p["faq"]) + '</div>'
     heads = []
     def _id(m):
         t = re.sub("<[^>]+>", "", m.group(1)); hid = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
@@ -278,6 +281,9 @@ for i, p in enumerate(chron):
           "dateModified": p["updated"], "image": [abs_img(p["cover"])], "url": canon_url(f"posts/{p['slug']}.html"),
           "mainEntityOfPage": {"@type": "WebPage", "@id": canon_url(f"posts/{p['slug']}.html")}, "inLanguage": "en-US"}
     extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>'
+    if p["faq"]:
+        fld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", inline_md(f["a"]))).strip()}} for f in p["faq"]]}
+        extra += f'<script type="application/ld+json">{json.dumps(fld)}</script>'
     navs = ""
     if prev_p: navs += f'<a class="pn prev" href="{prev_p["slug"]}.html"><small>← Previous stop</small>{prev_p["city"]}</a>'
     if next_p: navs += f'<a class="pn next" href="{next_p["slug"]}.html"><small>Next stop →</small>{next_p["city"]}</a>'

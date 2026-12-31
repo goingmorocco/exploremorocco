@@ -335,3 +335,5 @@ blockquote.pull cite{display:block;margin-top:10px;font-style:normal;font-size:.
 .bookcard .btn{font-style:normal;background:#111;color:#fff}
 .bookcard:hover .btn{background:#fff;color:#111}
 .content img{max-width:100%;height:auto;border-radius:10px}
+
+.faq{margin:8px 0 26px}.faq-item{border-bottom:1px solid #e6e1d8;padding:4px 0}.faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary::after{content:"+";font-size:1.5rem;color:var(--terra);flex-shrink:0}.faq-item[open] summary::after{content:"\2212"}.faq-item h3{font-size:1.05rem;margin:12px 0}.faq-item p{margin:0 0 14px}
