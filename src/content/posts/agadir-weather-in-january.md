@@ -18,8 +18,8 @@ faq:
   a: No. Only about 11% of January days are wet, and showers usually pass quickly. You'll get far more sunny days than gray ones.
 - q: How cold does it get at night in Agadir in January?
   a: Nights drop to around 47 to 49°F (8 to 9°C). Most homes and smaller riads don't have central heating, so pack a warm layer and ask your hotel for an extra blanket.
-- q: Is January a good time to visit Agadir?
-  a: It's one of the best. You get mild, sunny days, the best surf of the year and fewer crowds than in February, when European school breaks fill the hotels.
+- q: Why visit Agadir in January instead of February?
+  a: January is quieter. You get mild, sunny days, the best surf of the year and fewer crowds than in February, when European school breaks fill the hotels.
 - q: What should I wear in Agadir in January?
   a: Think spring in California. T-shirts and light pants in the day, plus a sweater or light jacket for the evening. Add a warmer jacket if you're heading into the mountains.
 - q: When is Ramadan in 2027?

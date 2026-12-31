@@ -189,7 +189,7 @@ def head(title, desc, root, canonical_path, extra="", image=None, kind="website"
 <body data-root="{root}">
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="{root}index.html"><img src="{root}assets/logo-icon.svg?v=13" alt="" width="52" height="37"><span>Visiting<b>Agadir</b><small>.com</small></span></a>
+    <a class="brand" href="{root}index.html"><img src="{root}assets/logo-icon.svg?v=13" alt="VisitingAgadir.com logo" width="52" height="37"><span>Visiting<b>Agadir</b><small>.com</small></span></a>
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <svg class="i-open" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 7 C8 3 12 11 17 7 S27 3 32 7 S37 9 37 7" /><path d="M3 16 C8 12 12 20 17 16 S27 12 32 16 S37 18 37 16" /><path d="M3 25 C8 21 12 29 17 25 S27 21 32 25 S37 27 37 25" /><circle cx="37" cy="7" r="1.6"/><circle cx="3" cy="16" r="1.6"/><circle cx="37" cy="25" r="1.6"/></svg>
       <svg class="i-close" viewBox="0 0 40 32" aria-hidden="true"><path d="M10 5 C16 12 24 20 30 27" /><path d="M30 5 C24 12 16 20 10 27" /><circle cx="20" cy="16" r="2.2"/></svg>
@@ -226,7 +226,7 @@ def foot(root):
 </section>
 <footer class="site-footer"><svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 90 480 0 720 40 S1200 90 1440 30 V90 H0Z" fill="#E1BF92"/></svg>
   <div class="wrap foot-grid">
-    <div><a class="brand" href="{root}index.html"><img src="{root}assets/logo-icon.svg?v=13" alt="" width="45" height="32"><span>Visiting<b>Agadir</b><small>.com</small></span></a>
+    <div><a class="brand" href="{root}index.html"><img src="{root}assets/logo-icon.svg?v=13" alt="VisitingAgadir.com logo" width="45" height="32"><span>Visiting<b>Agadir</b><small>.com</small></span></a>
     <p>{TAGLINE}. Written for American travelers planning their first trip to southern Morocco.</p></div>
     <div><h4>Explore</h4><a href="{root}destinations.html">All destinations</a><a href="{root}about.html">About us</a><a href="{root}contact.html">Contact</a><a href="{root}disclosure.html">Affiliate disclosure</a></div>
     <div><h4>Follow</h4><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="Pinterest">Pinterest</a><a href="#" aria-label="TikTok">TikTok</a></div>
@@ -287,7 +287,7 @@ for i, p in enumerate(chron):
     navs = ""
     if prev_p: navs += f'<a class="pn prev" href="{prev_p["slug"]}.html"><small>← Previous stop</small>{prev_p["city"]}</a>'
     if next_p: navs += f'<a class="pn next" href="{next_p["slug"]}.html"><small>Next stop →</small>{next_p["city"]}</a>'
-    page = head(f"{p['title']} | {SITE}", p["desc"], root, f"posts/{p['slug']}.html", extra, image=abs_img(p["cover"]), kind="article") + f"""
+    page = head(p['title'] if len(p['title']) + len(SITE) + 3 > 60 else f"{p['title']} | {SITE}", p["desc"], root, f"posts/{p['slug']}.html", extra, image=abs_img(p["cover"]), kind="article") + f"""
 <main>
 <figure class="post-hero"><img src="{img_src(p['cover'], 1800)}" alt="{html.escape(p['cap'])}" width="1800" height="700">{('<figcaption>' + html.escape(p['cap']) + ('. ' if p['cap'] and p['credit'] else '') + p['credit'] + '</figcaption>') if (p['cap'] or p['credit']) else ''}</figure>
 <article class="wrap post">

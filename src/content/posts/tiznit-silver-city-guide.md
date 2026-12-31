@@ -1,5 +1,5 @@
 ---
-title: 'Tiznit: Shopping for Silver in Morocco''s Walled "Silver City"'
+title: 'Tiznit: Shopping for Berber Silver in the "Silver City"'
 date: '2026-12-08'
 city: Tiznit
 category: City Guide
