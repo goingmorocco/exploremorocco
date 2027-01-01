@@ -181,7 +181,7 @@ def head(title, desc, root, canonical_path, extra="", image=None, kind="website"
       var script = document.createElement("script");
       script.async = 1;
       script.setAttribute("data-cmp-ab","2");
-      script.src = 'https://emrldtp.com/NDcyOTI3.js?t=472927';
+      script.src = 'https://emrldco.com/NjMwMTgz.js?t=630183';
       document.head.appendChild(script);
   }})();
 </script>
